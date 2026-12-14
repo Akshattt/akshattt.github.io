@@ -1,0 +1,198 @@
+import './App.css';
+
+// Project information is stored separately from the display logic.
+// Additional projects can be added to this array later.
+const projects = [
+  {
+    id: '01',
+    title: 'NavFusion',
+    category: 'Autonomous Navigation',
+    description:
+      'Multi-sensor perception using camera and LiDAR data, surround-view BEV generation and geometric sensor fusion.',
+    technologies: ['Python', 'OpenCV', 'NumPy', 'nuScenes'],
+    github: 'https://github.com/Akshattt/NavFusion',
+  },
+  {
+    id: '02',
+    title: 'Camera to BEV',
+    category: 'Computer Vision',
+    description:
+      'Bird’s-eye view generation using geometric transformations and deep learning approaches.',
+    technologies: ['IPM', 'Homography', 'Deep Learning'],
+  },
+  {
+    id: '03',
+    title: 'Visual Odometry & SLAM',
+    category: 'Localization & Mapping',
+    description:
+      'Camera motion estimation through feature extraction, feature matching and pose estimation.',
+    technologies: ['OpenCV', 'Feature Matching', 'SLAM'],
+  },
+  {
+    id: '04',
+    title: 'Structure from Motion',
+    category: '3D Reconstruction',
+    description:
+      'Recovering three-dimensional scene structure from multiple camera observations.',
+    technologies: ['Epipolar Geometry', 'Triangulation'],
+  },
+  {
+    id: '05',
+    title: 'Stereo Vision',
+    category: 'Depth Estimation',
+    description:
+      'Estimating scene depth using stereo image rectification, disparity and triangulation.',
+    technologies: ['OpenCV', 'Disparity', 'Depth Maps'],
+  },
+  {
+    id: '06',
+    title: 'Visual Sensor Fusion',
+    category: 'Multi-Sensor Perception',
+    description:
+      'Projecting LiDAR measurements onto camera images using intrinsic and extrinsic calibration.',
+    technologies: ['LiDAR', 'Camera Calibration', 'Sensor Fusion'],
+  },
+];
+
+// Reusable component for displaying each project.
+function ProjectCard({ project }) {
+  return (
+    <article className="project-card">
+      <div className="project-header">
+        <span className="project-number">{project.id}</span>
+        <span className="category">{project.category}</span>
+      </div>
+
+      <h3>{project.title}</h3>
+      <p>{project.description}</p>
+
+      <div className="technology-list">
+        {project.technologies.map((technology) => (
+          <span className="technology" key={technology}>
+            {technology}
+          </span>
+        ))}
+      </div>
+
+      {project.github && (
+        <a
+          className="project-link"
+          href={project.github}
+          target="_blank"
+          rel="noreferrer"
+        >
+          View GitHub Repository →
+        </a>
+      )}
+    </article>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <header className="navbar">
+        <a className="brand" href="#home">
+          AB<span>.</span>
+        </a>
+
+        <nav>
+          <a href="#home">Home</a>
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a
+            href="https://github.com/Akshattt"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub
+          </a>
+        </nav>
+      </header>
+
+      <main>
+        <section className="hero" id="home">
+          <div className="eyebrow">
+            ROBOTICS & AUTONOMOUS SYSTEMS
+          </div>
+
+          <h1>
+            Akshat Bansal<span>.</span>
+          </h1>
+
+          <h2>
+            Perception. Planning. Autonomy.
+          </h2>
+
+          <p>
+            Exploring intelligent robotic systems through
+            computer vision, sensor fusion, localization,
+            motion planning and industrial automation.
+          </p>
+
+          <div className="hero-buttons">
+            <a className="primary-button" href="#projects">
+              Explore Projects
+            </a>
+
+            <a
+              className="secondary-button"
+              href="https://github.com/Akshattt"
+              target="_blank"
+              rel="noreferrer"
+            >
+              View GitHub
+            </a>
+          </div>
+        </section>
+
+        <section className="projects-section" id="projects">
+          <div className="eyebrow">ENGINEERING PORTFOLIO</div>
+
+          <h2>Selected Projects</h2>
+
+          <p className="section-description">
+            Technical implementations, mathematical concepts
+            and experimental results in robotics and
+            autonomous systems.
+          </p>
+
+          <div className="project-grid">
+            {projects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+              />
+            ))}
+          </div>
+        </section>
+
+        <section className="about-section" id="about">
+          <div className="eyebrow">ABOUT ME</div>
+
+          <h2>Engineering Intelligent Systems</h2>
+
+          <p>
+            My background is in robotics engineering, with
+            interests in autonomous navigation, computer
+            vision, industrial automation and intelligent
+            robotic systems.
+          </p>
+
+          <p>
+            This portfolio documents my technical projects,
+            implementation methodologies and experimental
+            results.
+          </p>
+        </section>
+      </main>
+
+      <footer>
+        <p>© {new Date().getFullYear()} Akshat Bansal</p>
+        <p>Robotics & Autonomous Systems</p>
+      </footer>
+    </>
+  );
+}
+
+export default App;
