@@ -1,4 +1,4 @@
-SDASS#root {
+#root {
   width: 100%;
   min-height: 100vh;
 }
@@ -306,4 +306,16 @@ footer {
   footer {
     flex-direction: column;
   }
+}
+
+/* Project video player */
+.video-media {
+  cursor: default;
+}
+
+.video-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
 }

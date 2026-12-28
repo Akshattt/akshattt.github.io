@@ -15,8 +15,15 @@ const projects = [
     title: 'Camera to BEV',
     category: 'Computer Vision',
     description:
-      'Bird’s-eye view generation using geometric transformations and deep learning approaches.',
-    technologies: ['IPM', 'Homography', 'Deep Learning'],
+      'Deep learning-based transformation of camera observations into a bird’s-eye view representation for spatial perception and autonomous navigation.',
+    technologies: [
+      'Python',
+      'Computer Vision',
+      'Deep Learning',
+      'Cam2BEV',
+    ],
+    video: 'videos/camera-to-bev.mp4',
+    videoAlt: 'Deep learning-based bird’s-eye view generation',
   },
   {
     id: '03',
@@ -31,8 +38,17 @@ const projects = [
     title: 'Structure from Motion',
     category: '3D Reconstruction',
     description:
-      'Recovering three-dimensional scene structure from multiple camera observations.',
-    technologies: ['Epipolar Geometry', 'Triangulation'],
+      'Three-dimensional scene reconstruction from multiple camera observations using feature matching, epipolar geometry, camera pose estimation and triangulation.',
+    technologies: [
+      'Python',
+      'OpenCV',
+      'SIFT',
+      'RANSAC',
+      'Epipolar Geometry',
+      'Triangulation',
+    ],
+    video: 'videos/structure-from-motion.mp4',
+    videoAlt: 'Structure from Motion 3D reconstruction demonstration',
   },
   {
     id: '05',
@@ -71,7 +87,25 @@ function ProjectCard({ project }) {
 
       <h3>{project.title}</h3>
 
-      {project.image && (
+      {project.video ? (
+        <div className="project-media video-media">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            controls
+            preload="metadata"
+            aria-label={project.videoAlt || project.title}
+          >
+            <source
+              src={`${import.meta.env.BASE_URL}${project.video}`}
+              type="video/mp4"
+            />
+            Your browser does not support video playback.
+          </video>
+        </div>
+      ) : project.image ? (
         <a
           className="project-media"
           href={`${import.meta.env.BASE_URL}${project.image}`}
@@ -85,7 +119,7 @@ function ProjectCard({ project }) {
             decoding="async"
           />
         </a>
-      )}
+      ) : null}
 
       <p>{project.description}</p>
 
