@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import './App.css';
 
 const projects = [
@@ -6,7 +7,7 @@ const projects = [
     title: 'NavFusion',
     category: 'Autonomous Navigation',
     description:
-      'An integrated multi-sensor perception pipeline utilizing six surround-view cameras and LiDAR measurements. Implements geometric BEV generation, Inverse Perspective Mapping, ground segmentation, camera-LiDAR fusion and occupancy-grid generation for autonomous navigation.',
+      'An integrated multi-sensor perception pipeline utilizing six surround-view cameras and LiDAR measurements. Implements geometric BEV generation, Inverse Perspective Mapping, ground segmentation, camera-LiDAR fusion, occupancy-grid generation and obstacle inflation for autonomous navigation and path planning.',
     technologies: [
       'Python',
       'OpenCV',
@@ -17,10 +18,24 @@ const projects = [
       'RANSAC',
       'Sensor Fusion',
       'Occupancy Grid',
+      'Obstacle Inflation',
     ],
-    video: 'videos/navfusion-preview.mp4',
-    videoAlt:
-      'Six-camera surround-view and LiDAR bird’s-eye view sensor fusion',
+    videos: [
+      {
+        title: 'Sensor Fusion & BEV',
+        src: 'videos/navfusion-preview.mp4',
+        alt: 'Six-camera surround-view and LiDAR bird’s-eye view sensor fusion',
+        description:
+          'Geometric surround-view BEV generation and camera-LiDAR sensor fusion.',
+      },
+      {
+        title: 'Occupancy Inflation',
+        src: 'videos/navfusion-occupancy-inflation.mp4',
+        alt: 'LiDAR occupancy grid and inflated planning occupancy comparison',
+        description:
+          'LiDAR-based occupancy mapping and obstacle inflation with a requested radius of 1.50 m and an effective radius of 1.60 m.',
+      },
+    ],
     github: 'https://github.com/Akshattt/NavFusion',
   },
   {
@@ -91,6 +106,13 @@ const projects = [
 ];
 
 function ProjectCard({ project }) {
+  const [activeVideoIndex, setActiveVideoIndex] = useState(0);
+
+  // Support projects with either one or multiple videos.
+  const activeVideo = project.videos?.[activeVideoIndex];
+  const videoSrc = activeVideo?.src || project.video;
+  const videoAlt = activeVideo?.alt || project.videoAlt || project.title;
+
   return (
     <article className="project-card">
       <div className="project-header">
@@ -100,19 +122,42 @@ function ProjectCard({ project }) {
 
       <h3>{project.title}</h3>
 
-      {project.video ? (
+      {project.videos?.length > 1 && (
+        <div
+          className="video-selector"
+          role="group"
+          aria-label={`${project.title} demonstrations`}
+        >
+          {project.videos.map((video, index) => (
+            <button
+              type="button"
+              key={video.src}
+              className={`video-selector-button ${
+                index === activeVideoIndex ? 'active' : ''
+              }`}
+              aria-pressed={index === activeVideoIndex}
+              onClick={() => setActiveVideoIndex(index)}
+            >
+              {video.title}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {videoSrc ? (
         <div className="project-media video-media">
           <video
+            key={videoSrc}
             autoPlay
             loop
             muted
             playsInline
             controls
             preload="metadata"
-            aria-label={project.videoAlt || project.title}
+            aria-label={videoAlt}
           >
             <source
-              src={`${import.meta.env.BASE_URL}${project.video}`}
+              src={`${import.meta.env.BASE_URL}${videoSrc}`}
               type="video/mp4"
             />
             Your browser does not support video playback.
@@ -133,6 +178,12 @@ function ProjectCard({ project }) {
           />
         </a>
       ) : null}
+
+      {activeVideo?.description && (
+        <div className="video-description">
+          {activeVideo.description}
+        </div>
+      )}
 
       <p>{project.description}</p>
 

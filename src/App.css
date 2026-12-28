@@ -319,3 +319,53 @@ footer {
   height: auto;
   background: #000;
 }
+
+/* Multiple video demonstrations */
+.video-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.video-selector-button {
+  flex: 1;
+  padding: 10px 12px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.video-selector-button:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.video-selector-button.active {
+  color: var(--primary);
+  border-color: var(--primary);
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.video-selector-button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* Individual demonstration description */
+.video-description {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 10px 12px;
+  margin-bottom: 18px;
+  border-left: 2px solid var(--primary);
+  background: rgba(56, 189, 248, 0.04);
+  border-radius: 0 4px 4px 0;
+}
