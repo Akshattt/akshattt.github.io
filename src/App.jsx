@@ -6,8 +6,21 @@ const projects = [
     title: 'NavFusion',
     category: 'Autonomous Navigation',
     description:
-      'Multi-sensor perception using camera and LiDAR data, surround-view BEV generation and geometric sensor fusion.',
-    technologies: ['Python', 'OpenCV', 'NumPy', 'nuScenes'],
+      'An integrated multi-sensor perception pipeline utilizing six surround-view cameras and LiDAR measurements. Implements geometric BEV generation, Inverse Perspective Mapping, ground segmentation, camera-LiDAR fusion and occupancy-grid generation for autonomous navigation.',
+    technologies: [
+      'Python',
+      'OpenCV',
+      'NumPy',
+      'nuScenes',
+      'LiDAR',
+      'IPM',
+      'RANSAC',
+      'Sensor Fusion',
+      'Occupancy Grid',
+    ],
+    video: 'videos/navfusion-preview.mp4',
+    videoAlt:
+      'Six-camera surround-view and LiDAR bird’s-eye view sensor fusion',
     github: 'https://github.com/Akshattt/NavFusion',
   },
   {
