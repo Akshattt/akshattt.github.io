@@ -1,7 +1,5 @@
 import './App.css';
 
-// Project information is stored separately from the display logic.
-// Additional projects can be added to this array later.
 const projects = [
   {
     id: '01',
@@ -49,12 +47,20 @@ const projects = [
     title: 'Visual Sensor Fusion',
     category: 'Multi-Sensor Perception',
     description:
-      'Projecting LiDAR measurements onto camera images using intrinsic and extrinsic calibration.',
-    technologies: ['LiDAR', 'Camera Calibration', 'Sensor Fusion'],
+      'Camera-LiDAR fusion for object-distance estimation and spatial perception using intrinsic and extrinsic calibration.',
+    technologies: [
+      'Python',
+      'OpenCV',
+      'LiDAR',
+      'Camera Calibration',
+      'Sensor Fusion',
+    ],
+    image: 'images/sensor-fusion.gif',
+    imageAlt:
+      'LiDAR-camera sensor fusion with vehicle distance annotations',
   },
 ];
 
-// Reusable component for displaying each project.
 function ProjectCard({ project }) {
   return (
     <article className="project-card">
@@ -64,6 +70,23 @@ function ProjectCard({ project }) {
       </div>
 
       <h3>{project.title}</h3>
+
+      {project.image && (
+        <a
+          className="project-media"
+          href={`${import.meta.env.BASE_URL}${project.image}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <img
+            src={`${import.meta.env.BASE_URL}${project.image}`}
+            alt={project.imageAlt || project.title}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+      )}
+
       <p>{project.description}</p>
 
       <div className="technology-list">
@@ -147,7 +170,9 @@ function App() {
         </section>
 
         <section className="projects-section" id="projects">
-          <div className="eyebrow">ENGINEERING PORTFOLIO</div>
+          <div className="eyebrow">
+            ENGINEERING PORTFOLIO
+          </div>
 
           <h2>Selected Projects</h2>
 
